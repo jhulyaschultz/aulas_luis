@@ -1,0 +1,67 @@
+import customtkinter as ctk
+ctk.set_appearance_mode("dark")
+#função
+
+def calcular():
+    try:
+        n1 = float(unidade1.get())
+        n2 = float(unidade2.get())
+        n3 = float(unidade3.get())
+        media = (n1 + n2 + n3) / 3
+        resultado.configure(text=f'{media:.2f}')
+    except Exception:
+        resultado.configure(text='Entrada inválida')
+#janela
+
+janela = ctk.CTk()
+janela.geometry('600x400')
+janela.title('Sistema Escolar 2026')
+
+#corpo do aplicativo
+
+titulo = ctk.CTkLabel(janela,
+                        text='Sistema Escolar 2026',
+                        font=('verdana', 35),
+                        text_color='white')
+titulo.pack()
+
+unidade1 = ctk.CTkEntry(janela,
+                        width=400,
+                        height=35,
+                        placeholder_text='Digite sua nota na primeira unidade:',
+                        border_color='white')
+unidade1.pack(pady=20)
+
+unidade2 = ctk.CTkEntry(janela,
+                        width=400,
+                        height=35,
+                        placeholder_text='Digite sua nota na segunda unidade:',
+                        border_color='white')
+unidade2.pack(pady=20)
+
+unidade3 = ctk.CTkEntry(janela,
+                        width=400,
+                        height=35,
+                        placeholder_text='Digite sua nota na terceira unidade:',
+                        border_color='white')
+unidade3.pack(pady=20)
+
+botao = ctk.CTkButton(janela,
+                        width=200,
+                        height=35,
+                        fg_color= 'white',
+                        text_color='black',
+                        text='Resultado',
+                        command=calcular)
+botao.pack()
+
+resultado = ctk.CTkLabel(janela,
+                        text='O Resultado aparecerá aqui',
+                        font=('verdana',25),
+                        text_color='white')
+resultado.pack(pady=20)
+
+
+janela.mainloop()
+
+
